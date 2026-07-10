@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+frontV3/node_modules/
+
+# Build outputs
+target/
+back/target/
+dist/
+frontV3/dist/
+
+# IDE and OS files
+.idea/
+back/.idea/
+frontV3/.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Nested source history from the original imported project
+back/.git/
+back/.git-original/
+
+# Local runtime files
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+
+# Large local media not required by the deployed portfolio demo
+back/file/*.mp4
+
+# Cloud and generated state
+.wrangler/
+supabase/.temp/
+**/supabase/.temp/
+worker/supabase/

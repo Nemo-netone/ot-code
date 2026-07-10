@@ -1,0 +1,7 @@
+name = "ot-code-api"
+main = "src/index.js"
+compatibility_date = "2026-07-10"
+
+[vars]
+SUPABASE_SCHEMA = "ot_code"
+CORS_ALLOWED_ORIGINS = "https://ot-code.pages.dev,http://localhost:8788,http://localhost:5173"
