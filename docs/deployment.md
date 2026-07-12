@@ -65,7 +65,7 @@ supabase db query --linked --file supabase\schema.sql
 
 ```powershell
 npx wrangler@3 pages project create ot-code --production-branch main
-npx wrangler@3 pages deploy site --project-name ot-code --branch main
+npx wrangler@3 pages deploy original-site --project-name ot-code --branch main
 ```
 
 Worker：

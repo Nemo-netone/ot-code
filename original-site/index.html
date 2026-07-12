@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OT Code 雪地靴商城</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="OT Code 雪地靴商城">
+          <span class="brand-mark">OT</span>
+          <span>
+            <strong>Code 雪地靴商城</strong>
+            <small>商品 · 订单 · 穿搭 · 管理</small>
+          </span>
+        </a>
+        <nav class="nav-tabs" aria-label="主导航">
+          <button class="nav-tab active" data-view="home">首页</button>
+          <button class="nav-tab" data-view="shop">商品</button>
+          <button class="nav-tab" data-view="orders">订单</button>
+          <button class="nav-tab" data-view="admin">后台</button>
+        </nav>
+        <div class="user-chip" id="userChip">未登录</div>
+      </header>
+
+      <main>
+        <section class="hero" id="homeView">
+          <div class="hero-media">
+            <img src="./assets/hero.jpg" alt="雪地靴商品陈列" />
+          </div>
+          <div class="hero-content">
+            <p class="eyebrow">OT-CODE / SNOW BOOTS MALL</p>
+            <h1>雪地靴商城</h1>
+            <p class="hero-copy">面向鞋品零售的商品、购物车、订单和后台管理演示系统。</p>
+            <div class="hero-actions">
+              <button class="primary-action" data-view-target="shop">浏览商品</button>
+              <button class="secondary-action" data-view-target="admin">进入后台</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-band" aria-label="数据概览">
+          <div>
+            <span id="statGoods">0</span>
+            <small>商品</small>
+          </div>
+          <div>
+            <span id="statOrders">0</span>
+            <small>订单</small>
+          </div>
+          <div>
+            <span id="statFashion">0</span>
+            <small>穿搭内容</small>
+          </div>
+          <div>
+            <span id="statUsers">0</span>
+            <small>演示账号</small>
+          </div>
+        </section>
+
+        <section class="view active" id="shopView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">CATALOG</p>
+              <h2>甄选商品</h2>
+            </div>
+            <div class="toolbar">
+              <select id="categoryFilter" aria-label="商品分类"></select>
+              <input id="searchInput" type="search" placeholder="搜索商品" />
+            </div>
+          </div>
+          <div class="catalog-layout">
+            <div class="product-grid" id="productGrid"></div>
+            <aside class="cart-panel">
+              <div class="panel-head">
+                <h3>购物车</h3>
+                <span id="cartCount">0 件</span>
+              </div>
+              <div class="cart-list" id="cartList"></div>
+              <div class="cart-total">
+                <span>合计</span>
+                <strong id="cartTotal">¥0.00</strong>
+              </div>
+              <button class="primary-action full" id="checkoutBtn">生成订单</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="ordersView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">ORDERS</p>
+              <h2>订单流转</h2>
+            </div>
+            <button class="secondary-action" id="refreshOrdersBtn">刷新</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>订单号</th>
+                  <th>商品</th>
+                  <th>金额</th>
+                  <th>状态</th>
+                  <th>收货人</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="adminView">
+          <div class="admin-grid">
+            <section class="login-panel">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow">ADMIN</p>
+                  <h2>后台登录</h2>
+                </div>
+              </div>
+              <form id="loginForm" class="login-form">
+                <label>
+                  <span>账号</span>
+                  <input name="username" value="admin" autocomplete="username" />
+                </label>
+                <label>
+                  <span>密码</span>
+                  <input name="password" value="123456" type="password" autocomplete="current-password" />
+                </label>
+                <button class="primary-action full" type="submit">登录</button>
+              </form>
+              <p class="login-status" id="loginStatus">演示账号：admin / 123456</p>
+            </section>
+
+            <section class="admin-panel wide">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow">INVENTORY</p>
+                  <h2>商品管理</h2>
+                </div>
+                <button class="secondary-action" id="newGoodBtn">新增商品</button>
+              </div>
+              <form id="goodForm" class="inline-form">
+                <input type="hidden" name="id" />
+                <label><span>名称</span><input name="name" required /></label>
+                <label><span>分类</span><select name="category_id" required></select></label>
+                <label><span>价格</span><input name="price" type="number" min="1" step="1" required /></label>
+                <label><span>库存</span><input name="stock" type="number" min="0" step="1" required /></label>
+                <label class="form-wide"><span>描述</span><input name="description" required /></label>
+                <button class="primary-action" type="submit">保存</button>
+              </form>
+              <div class="admin-list" id="adminGoodList"></div>
+            </section>
+
+            <section class="admin-panel">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow">FASHION</p>
+                  <h2>穿搭内容</h2>
+                </div>
+              </div>
+              <div class="fashion-list" id="fashionList"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
